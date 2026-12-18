@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | AI Diagnosis System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="{{ url_for('static', filename='css/theme.css') }}" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>*{margin:0;padding:0;box-sizing:border-box;}</style>
+
+</head>
+<body>
+
+<div class="auth-shell">
+
+    <!-- Left: animated pulse visual -->
+    <div class="auth-visual">
+
+        <div class="auth-visual__grid"></div>
+
+        <div class="auth-visual__content">
+
+            <span class="pulse-mark pulse-mark--lg">
+                <i class="bi bi-heart-pulse-fill"></i>
+            </span>
+
+            <h1>Three AI models. One clearer picture.</h1>
+
+            <p>
+                Sign in to compare Random Forest, SVM and XGBoost
+                predictions side by side, track your diagnosis history,
+                and download detailed reports.
+            </p>
+
+            <ul class="auth-visual__stats">
+                <li><strong>3</strong> AI models compared side by side</li>
+                <li><strong>40+</strong> conditions recognised</li>
+                <li><strong>Instant</strong> downloadable PDF reports</li>
+            </ul>
+
+        </div>
+
+        <div class="ecg-wrap">
+            <div class="ecg-track">
+                <svg viewBox="0 0 300 116" preserveAspectRatio="none">
+                    <path class="ecg-baseline" d="M0,64 L300,64" />
+                    <path class="ecg-line" d="M0,64 L40,64 C46,64 48,52 52,52 C56,52 58,64 64,64 L84,64 L92,18 L100,108 L108,64 L128,64 C134,64 136,44 142,44 C148,44 150,64 156,64 L300,64" />
+                </svg>
+                <svg viewBox="0 0 300 116" preserveAspectRatio="none">
+                    <path class="ecg-baseline" d="M0,64 L300,64" />
+                    <path class="ecg-line" d="M0,64 L40,64 C46,64 48,52 52,52 C56,52 58,64 64,64 L84,64 L92,18 L100,108 L108,64 L128,64 C134,64 136,44 142,44 C148,44 150,64 156,64 L300,64" />
+                </svg>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Right: login form -->
+    <div class="auth-form-side">
+
+        <div class="auth-card">
+
+            <h2>Welcome back</h2>
+            <p class="auth-sub">Log in to continue your diagnosis history.</p>
+
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+              <div class="alert alert-warning py-2 small" role="alert">
+                  {{ messages[0] }}
+              </div>
+              {% endif %}
+            {% endwith %}
+
+            <form action="/login" method="POST">
+
+                <div class="field">
+                    <label>Email</label>
+                    <div class="field-input">
+                        <i class="bi bi-envelope-fill"></i>
+                        <input type="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Password</label>
+                    <div class="field-input">
+                        <i class="bi bi-lock-fill"></i>
+                        <input type="password" name="password" placeholder="Enter your password" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-pro btn-pro--primary btn-pro--block">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    Login
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="/register">Register</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
